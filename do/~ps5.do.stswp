@@ -1,4 +1,4 @@
-cd "C:\Users\olofd\PhD\Mertrics 2\PS\5"
+cd "C:\Users\24693\OneDrive - Handelshögskolan i Stockholm\Documents\Plugg\Metrics 2\PS\5\Metrics-2-PS5"
 
 clear all 
 
@@ -49,8 +49,11 @@ collapse (mean) Y_it (first) D, by(g t)
 
 panelview Y_it D_it, i(g) t(t) type(treat)
 
-twoway (line Y_it t if g == 2) (line Y_it t if g == 3)  (line Y_it t if g == 4) 
+graph export "bilder\structure.png", replace
 
+twoway (line Y_it t if g == 2) (line Y_it t if g == 3)  (line Y_it t if g == 4), legend(label(1 "g = 2") label(2 "g = 3") label(3 "g = 4")) ytitle("Outcome")
+
+graph export "bilder\trends.png", replace
 restore
 
 reghdfe Y_it D_it, absorb(i t)
@@ -77,7 +80,7 @@ collapse tau N_gt N_1 (first) D_it, by(g t)
 list
 gen w_tau = tau*N_gt/N_1 
 
-collapse w_tau 
+collapse (sum) w_tau 
 list
 restore
 
@@ -90,8 +93,8 @@ reghdfe Y_it ib(3).l, absorb(i t)
 
 preserve
 
-
-
+egen taumean = mean(tau) if t == g
+summarize taumean
 restore
 
 
